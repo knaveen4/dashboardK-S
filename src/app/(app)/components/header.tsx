@@ -10,11 +10,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { LogOut, User as UserIcon } from "lucide-react";
+import { LogOut, Moon, Sun, User as UserIcon } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import { useTheme } from "@/context/theme-context";
 
 export function AppHeader() {
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   
   if (!user) return null;
 
@@ -24,6 +26,16 @@ export function AppHeader() {
         <SidebarTrigger />
       </div>
       <div className="flex w-full items-center justify-end gap-4">
+        {/* Theme toggle */}
+        <Button variant="ghost" size="icon" aria-label="Toggle theme" onClick={toggleTheme}>
+          {theme === "dark" ? (
+            <Sun className="h-5 w-5" />
+          ) : (
+            <Moon className="h-5 w-5" />
+          )}
+        </Button>
+
+        {/* User menu */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="rounded-full">

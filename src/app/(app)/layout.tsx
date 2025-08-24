@@ -57,9 +57,10 @@ export default function AppLayout({
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <h1 className="text-xl font-headline font-bold text-primary">
-            Hierarchy Hub
-          </h1>
+          <div className="flex items-center gap-2">
+            <img src="/milch-logo.svg" alt="Milch Hub" className="h-6 w-6" />
+            <h1 className="text-xl font-headline font-bold text-primary">Milch Hub</h1>
+          </div>
         </SidebarHeader>
         <SidebarContent>
           <SidebarNav />

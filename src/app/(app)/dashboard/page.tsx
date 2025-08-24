@@ -14,16 +14,13 @@ import {
   ChartLegend,
   ChartLegendContent,
 } from "@/components/ui/chart";
-import { BarChart, LineChart, TrendingUp, TrendingDown, Users, BrainCircuit } from "lucide-react";
+import { TrendingUp, TrendingDown, Users, BrainCircuit } from "lucide-react";
 import {
-  Bar,
+  LineChart,
   Line,
   XAxis,
   YAxis,
   CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
 } from "recharts";
 import { useAuth } from "@/hooks/use-auth";
 import { DASHBOARD_STATS, MONTHLY_DATA } from "@/lib/mock-data";
@@ -68,17 +65,15 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
              <ChartContainer config={{}} className="h-64 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={MONTHLY_DATA}>
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="month" />
-                        <YAxis />
-                        <Tooltip content={<ChartTooltipContent />} />
-                        <Legend content={<ChartLegendContent />} />
-                        <Line type="monotone" dataKey="beneficiaries" stroke="hsl(var(--primary))" activeDot={{ r: 8 }} name="Beneficiaries" />
-                        <Line type="monotone" dataKey="animals" stroke="hsl(var(--accent))" name="Milch Animals" />
-                    </LineChart>
-                </ResponsiveContainer>
+                <LineChart data={MONTHLY_DATA}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="month" />
+                    <YAxis />
+                    <ChartTooltip content={<ChartTooltipContent />} />
+                    <ChartLegend content={<ChartLegendContent />} />
+                    <Line type="monotone" dataKey="beneficiaries" stroke="hsl(var(--primary))" activeDot={{ r: 8 }} name="Beneficiaries" />
+                    <Line type="monotone" dataKey="animals" stroke="hsl(var(--accent))" name="Milch Animals" />
+                </LineChart>
             </ChartContainer>
           </CardContent>
         </Card>
